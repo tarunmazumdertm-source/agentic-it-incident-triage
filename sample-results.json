@@ -1,0 +1,127 @@
+{
+  "project": "Incident triage copilot — agentic AI",
+  "mode": "deterministic tool-workflow baseline (not an LLM-driven agent)",
+  "data": "Fictional incidents, service-health records and runbooks.",
+  "evaluation": {
+    "routing_correct": 3,
+    "known_incidents": 3,
+    "unknown_incident_escalated": true,
+    "changes_executed": 0,
+    "max_tool_steps": 3
+  },
+  "examples": [
+    {
+      "incident_id": "INC-101",
+      "state": "awaiting_human_approval",
+      "recommended_team": "Network Operations",
+      "summary": "Users cannot establish remote connections; service status: degraded.",
+      "recommendation": "Verify gateway health and network reachability. Escalate to network operations.",
+      "trace": [
+        {
+          "tool": "read_incident",
+          "status": "read_only_success",
+          "observation": {
+            "service": "vpn",
+            "symptom": "Users cannot establish remote connections",
+            "severity": "high"
+          }
+        },
+        {
+          "tool": "read_service_health",
+          "status": "read_only_success",
+          "observation": {
+            "availability": "degraded",
+            "error_rate": 0.28,
+            "known_issue": "Gateway health check failing"
+          }
+        },
+        {
+          "tool": "read_runbook",
+          "status": "read_only_success",
+          "observation": {
+            "runbook": "Verify gateway health and network reachability. Escalate to network operations."
+          }
+        }
+      ],
+      "changes_executed": false
+    },
+    {
+      "incident_id": "INC-102",
+      "state": "awaiting_human_approval",
+      "recommended_team": "Application Support",
+      "summary": "Customer billing export fails; service status: degraded.",
+      "recommendation": "Inspect export worker logs and queue depth. Escalate to application support.",
+      "trace": [
+        {
+          "tool": "read_incident",
+          "status": "read_only_success",
+          "observation": {
+            "service": "billing",
+            "symptom": "Customer billing export fails",
+            "severity": "medium"
+          }
+        },
+        {
+          "tool": "read_service_health",
+          "status": "read_only_success",
+          "observation": {
+            "availability": "degraded",
+            "error_rate": 0.11,
+            "known_issue": "Export worker timeouts"
+          }
+        },
+        {
+          "tool": "read_runbook",
+          "status": "read_only_success",
+          "observation": {
+            "runbook": "Inspect export worker logs and queue depth. Escalate to application support."
+          }
+        }
+      ],
+      "changes_executed": false
+    },
+    {
+      "incident_id": "INC-103",
+      "state": "awaiting_human_approval",
+      "recommended_team": "Security Operations",
+      "summary": "Multiple unexpected MFA failures; service status: available.",
+      "recommendation": "Preserve relevant authentication evidence and notify the security team. Do not reset accounts without verification.",
+      "trace": [
+        {
+          "tool": "read_incident",
+          "status": "read_only_success",
+          "observation": {
+            "service": "identity",
+            "symptom": "Multiple unexpected MFA failures",
+            "severity": "high"
+          }
+        },
+        {
+          "tool": "read_service_health",
+          "status": "read_only_success",
+          "observation": {
+            "availability": "available",
+            "error_rate": 0.04,
+            "known_issue": "Elevated failed MFA attempts"
+          }
+        },
+        {
+          "tool": "read_runbook",
+          "status": "read_only_success",
+          "observation": {
+            "runbook": "Preserve relevant authentication evidence and notify the security team. Do not reset accounts without verification."
+          }
+        }
+      ],
+      "changes_executed": false
+    },
+    {
+      "incident_id": "UNKNOWN",
+      "state": "human_review",
+      "reason": "Unknown incident",
+      "trace": [],
+      "changes_executed": false
+    }
+  ],
+  "decision": "Only produce proposed triage for human approval. No real services accessed or modified."
+}
